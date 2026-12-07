@@ -56,11 +56,17 @@ pub enum ValidationError {
 	ValidationCountLimited,
 }
 
+#[derive(Debug, PartialEq)]
+enum VerifyErr {
+	Err(ValidationError),
+	NoDnsKeyFound,
+}
+
 fn verify_rrsig<'a, RR: WriteableRecord, Keys>(sig: &RRSig, dnskeys: Keys, mut records: Vec<&RR>)
--> Result<(), ValidationError>
+-> Result<(), VerifyErr>
 where Keys: IntoIterator<Item = &'a DnsKey> {
 	for record in records.iter() {
-		if sig.ty != record.ty() { return Err(ValidationError::Invalid); }
+		if sig.ty != record.ty() { return Err(VerifyErr::Err(ValidationError::Invalid)); }
 	}
 	for dnskey in dnskeys.into_iter() {
 		if dnskey.key_tag() == sig.key_tag {
@@ -78,7 +84,7 @@ where Keys: IntoIterator<Item = &'a DnsKey> {
 				13 => crypto::hash::Hasher::sha256(),
 				14 => crypto::hash::Hasher::sha384(),
 				15 => crypto::hash::Hasher::sha512(),
-				_ => return Err(ValidationError::UnsupportedAlgorithm),
+				_ => return Err(VerifyErr::Err(ValidationError::UnsupportedAlgorithm)),
 			};
 
 			hash_ctx.update(&sig.ty.to_be_bytes());
@@ -105,13 +111,15 @@ where Keys: IntoIterator<Item = &'a DnsKey> {
 				// NSec record is matching via wildcard (as otherwise we'd allow a resolver to
 				// change the name out from under us and change the wildcard to something else).
 				if record.ty() != NSec::TYPE && record_labels != labels {
-					if record_labels < labels { return Err(ValidationError::Invalid); }
+					if record_labels < labels {
+						return Err(VerifyErr::Err(ValidationError::Invalid));
+					}
 					let signed_name = record.name().trailing_n_labels(sig.labels);
 					debug_assert!(signed_name.is_some());
 					if let Some(name) = signed_name {
 						hash_ctx.update(b"\x01*");
 						write_name(&mut hash_ctx, name);
-					} else { return Err(ValidationError::Invalid); }
+					} else { return Err(VerifyErr::Err(ValidationError::Invalid)); }
 				} else {
 					write_name(&mut hash_ctx, record.name());
 				}
@@ -124,13 +132,13 @@ where Keys: IntoIterator<Item = &'a DnsKey> {
 			let hash = hash_ctx.finish();
 			let sig_validation = match sig.alg {
 				8|10 => crypto::rsa::validate_rsa(&dnskey.pubkey, &sig.signature, hash.as_ref())
-					.map_err(|_| ValidationError::Invalid),
+					.map_err(|_| VerifyErr::Err(ValidationError::Invalid)),
 				13 => crypto::secp256r1::validate_ecdsa(&dnskey.pubkey, &sig.signature, hash.as_ref())
-					.map_err(|_| ValidationError::Invalid),
+					.map_err(|_| VerifyErr::Err(ValidationError::Invalid)),
 				14 => crypto::secp384r1::validate_ecdsa(&dnskey.pubkey, &sig.signature, hash.as_ref())
-					.map_err(|_| ValidationError::Invalid),
+					.map_err(|_| VerifyErr::Err(ValidationError::Invalid)),
 				// TODO: 15 => ED25519
-				_ => return Err(ValidationError::UnsupportedAlgorithm),
+				_ => return Err(VerifyErr::Err(ValidationError::UnsupportedAlgorithm)),
 			};
 			#[cfg(fuzzing)] {
 				// When fuzzing, treat any signature starting with a 1 as valid, but only after
@@ -150,7 +158,7 @@ where Keys: IntoIterator<Item = &'a DnsKey> {
 			return Ok(());
 		}
 	}
-	Err(ValidationError::Invalid)
+	Err(VerifyErr::NoDnsKeyFound)
 }
 
 /// Verify [`RRSig`]s over [`DnsKey`], returning a reference to the [`RRSig`] that matched, if any.
@@ -201,25 +209,20 @@ where RI: IntoIterator<IntoIter = R>, R: Iterator<Item = &'r RRSig>,
 
 	let mut found_unsupported_alg = false;
 	for sig in sigs {
-		if !validated_dnskeys.iter().any(|key| key.key_tag() == sig.key_tag) {
-			// Some DNS servers include spurious RRSig records signed by the ZSK covering the
-			// DNSKEY set (looking at you OVH). This is harmless (but wasteful) and we should
-			// ignore such signatures rather than immediately failing.
-			continue;
-		}
 		match verify_rrsig(sig, validated_dnskeys.iter().copied(), records.clone()) {
 			Ok(()) => return Ok(sig),
-			Err(ValidationError::UnsupportedAlgorithm) => {
+			Err(VerifyErr::NoDnsKeyFound) => continue,
+			Err(VerifyErr::Err(ValidationError::UnsupportedAlgorithm)) => {
 				// There may be redundant signatures by different keys, where one we don't
 				// supprt and another we do. Ignore ones we don't support, but if there are
 				// no more, return UnsupportedAlgorithm
 				found_unsupported_alg = true;
 			},
-			Err(ValidationError::ValidationCountLimited) => {
+			Err(VerifyErr::Err(ValidationError::ValidationCountLimited)) => {
 				debug_assert!(false, "verify_rrsig doesn't internally limit");
 				return Err(ValidationError::ValidationCountLimited);
 			},
-			Err(ValidationError::Invalid) => {
+			Err(VerifyErr::Err(ValidationError::Invalid)) => {
 				// If a signature is invalid, just immediately fail, avoiding KeyTrap issues.
 				return Err(ValidationError::Invalid);
 			},
@@ -394,12 +397,13 @@ pub fn verify_rr_stream<'a>(inp: &'a [RR]) -> Result<VerifiedRRStream<'a>, Valid
 				.filter(|rr| rr.name() == &rrsig.name && rr.ty() == rrsig.ty);
 			match verify_rrsig(rrsig, dnskeys.clone(), signed_records.clone().collect()) {
 				Ok(()) => {},
-				Err(ValidationError::UnsupportedAlgorithm) => continue,
-				Err(ValidationError::ValidationCountLimited) => {
+				Err(VerifyErr::NoDnsKeyFound) => continue,
+				Err(VerifyErr::Err(ValidationError::UnsupportedAlgorithm)) => continue,
+				Err(VerifyErr::Err(ValidationError::ValidationCountLimited)) => {
 					debug_assert!(false, "verify_rrsig doesn't internally limit");
 					return Err(ValidationError::ValidationCountLimited);
 				},
-				Err(ValidationError::Invalid) => {
+				Err(VerifyErr::Err(ValidationError::Invalid)) => {
 					// If a signature is invalid, just immediately fail, avoiding KeyTrap issues.
 					return Err(ValidationError::Invalid);
 				}
