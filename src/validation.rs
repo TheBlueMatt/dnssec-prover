@@ -629,7 +629,7 @@ mod tests {
 	fn root_dnskey() -> (Vec<DnsKey>, Vec<RR>) {
 		let dnskeys = vec![DnsKey {
 			name: ".".try_into().unwrap(), flags: 256, protocol: 3, alg: 8,
-			pubkey: base64::decode("AwEAAeCYD6Z7WWKVLeuWgowKP+3g+Gs1cnLKq7a3CaQxQpv8bfuFVI0WnG33qaSH/Mw9IBgifrdzf4XY/DQLnyBJ9MfaOyAWuEaEmYJ+GQPiwVVfstGwSA1McfFJUttTgq2Huu74KARhtA8wPo/N3XcyYQtNhz+qCM5NBb3ecx/naw6sYab9LxS6f2cU0q03++BP5Ks0Uef8WJCa/1izCYE+vMkwoltV+tENa3hpXiZ7jle/xdgaZrPi5ZGmyLVI34g1XVYrNlsCCTmNvFQIfzW5STFQFsQpizczyFn9r3LzSxxPCNwdlCG84bER0BmdwqbF6Tanv+FxMOavrahkj4wIy5k=").unwrap(),
+			pubkey: base64::decode("AwEAAcorNxNc9t0ue1ZenPjVMRujlQ2YLBJ0pR/4XMjHby9vr03cRxFSKnWpxeg5PL384D9VeqdS1bjrGyTsHtoagzI3NiXFd8sjHMOnZxu5pp/+UBIg7tasYgVMMdUiM1Yu/c+t30d1Qw/v6NYLNnOnywTu6HuUh7Y1sZRq/GZcrxLENXHQoyKpOrOr8R3+qd6wK69IKB80ZBZtkX9rdEqKJk+yYXjEZzZ0zkAFthmNgCreAoU9PVlU66dyOsaLjf3wKUlUm9SNOKs+tK6LuSmRbK6+1T/tPaRaMBSEuv2G6vXfnJ1uyMbGvtpRn/YDcvTjrp6DzE6XyF44QdwJ3oKx4ek=").unwrap(),
 		}, DnsKey {
 			name: ".".try_into().unwrap(), flags: 257, protocol: 3, alg: 8,
 			pubkey: base64::decode("AwEAAaz/tAm8yTn4Mfeh5eyI96WSVexTBAvkMgJzkKTOiW1vkIbzxeF3+/4RgWOq7HrxRixHlFlExOLAJr5emLvN7SWXgnLh4+B5xQlNVz8Og8kvArMtNROxVQuCaSnIDdD5LKyWbRd2n9WGe2R8PzgCmr3EgVLrjyBxWezF0jLHwVN8efS3rCj/EWgvIWgb9tarpVUDK/b58Da+sqqls3eNbuv7pr+eoZG+SrDK6nWeL3c6H5Apxz7LjVc1uTIdsIXxuOLYA4/ilBmSVIzuDWfdRUfhHdY6+cn8HFRm+2hM8AnXGXws9555KrUB5qihylGa8subX2Nn6UwNR1AkUTV74bU=").unwrap(),
@@ -639,8 +639,8 @@ mod tests {
 		}];
 		let dnskey_rrsig = RRSig {
 			name: ".".try_into().unwrap(), ty: DnsKey::TYPE, alg: 8, labels: 0, orig_ttl: 172800,
-			expiration: 1787270400, inception: 1785456000, key_tag: 20326, key_name: ".".try_into().unwrap(),
-			signature: base64::decode("kKpaPEyKDhNNs9rizpyOEcK2Nwg04lOQEeUgL175fR1W7zTzCo96Lpf5xuMeN9vZKHq362Yi6pX11BeCL5JejRJ0q4OflNu2jkjZpqW4JWNeim0gaJxd2fg8MMh7qg9gZnMfFLzK8y2Hudve+JF3LD/MjIPpdPd/GEISqynmOLYxNmol2eKMdiDJ3RNxVTfzmEo8QqXGGDEozWf5pM9XvTa22LLJ37NHblwT0eeHnhxKwt5q4RH7YabmC2NlUge5R/GoCQD0WJdmi139O7DyyRDa1YEHSPigdLDRjXuAmw1acBrLbmvS7F9j1Zbc2Mm1MO924z6z9L3GXPlaSV1NJw==").unwrap(),
+			expiration: 1797811200, inception: 1795996800, key_tag: 38696, key_name: ".".try_into().unwrap(),
+			signature: base64::decode("ji+rHJIz/3bv7GzKgTMn1OS6O5gd8c6ADrZVejK+KoRDccxBiLoVfQO/ANX+RFuOfP161BFf05Pbl9BBpw4gcu4XuspfmPrLs9O1Tkigwcyks1y5Fqdza5t+pdPh5YCwp2CA3OfoWVdB8F6HW08WotzEebQGLQ6yr2COV0BJsOVz6JxxWwbZKOS531jg0CoJCGbbjkITWfGA57UzsetSE2pEcg2cebHnvPTJ74DlX76rR//0voRXJeXDHAC30qGwr4VZhLmvDR18UQnmlT+xhVqWwQLumYuAmG4B0omvRshanOLR8jTO753lzNKBlDcOMKDKfXqjvPCt7WIy5IAb0g==").unwrap(),
 		};
 		let root_hints = root_hints();
 		verify_dnskeys([&dnskey_rrsig], &root_hints, dnskeys.iter().collect()).unwrap();
@@ -656,21 +656,21 @@ mod tests {
 		}];
 		let ds_rrsig = RRSig {
 			name: "com.".try_into().unwrap(), ty: DS::TYPE, alg: 8, labels: 1, orig_ttl: 86400,
-			expiration: 1787115600, inception: 1785988800, key_tag: 57780, key_name: ".".try_into().unwrap(),
-			signature: base64::decode("n8/OgzlB4FN+3Qmdv+U7tVrHXIRumf2fqRXun1TQW4GUwQr7RMFLiYuymzog8chIA+7RsIkTMTNmV2FezFqGWtl2/Kp1PSTtdEKgziLDtXz2em0KZmvoOdm/uH+37wRtgK91HdVXpKKhESp4zGYZKBQP1oMZQ4hsCHndZrIh7sHgmp7b7lypbqrPFSlDm71VZsYpEXKF+3nD3CUD3S0spCHkS5StcXNfxZGDyr/UBX3/gYWPyX9VU3zcHfShOckX+QLIKqtbbXzM8/LjMwZHnZdehv156JQzOJRoGGrhDlKZ6L5C5PPXVRi6JthP+bwGRFWeJ9/yyWbH6o/RtUJdLg==").unwrap(),
+			expiration: 1797742800, inception: 1796616000, key_tag: 8763, key_name: ".".try_into().unwrap(),
+			signature: base64::decode("hqFP9XrmyLKxm65UX/F8my9Jsf1eqAUKDytptAPmIozSdBFPgHHk6wJ1xJugMUn6vxDJf8IqlsOcfI5GtAMZCg5fGd1PwmA3a4OPepdaYoJ8t1q6nx+mQtw701W7H0HzJCRPNNXyZjGXGqM68g4JI8+YwVBXS62V2BZxWakpprb1uNmj5FsQiUiD99ymPcQBQsuzfwUMGxUTqUSMoh1z837cok+c2+zF67krTLQhyKeFTMyXwsb+ul2NjYrggguFX+gytF+Ofsh9TTfL6c2V7DScuMlwUZJWSNukPE8+QRkU/KLJH2p8gDctMpmWZG2ljmkLy54IfTw39n5JAUNAUw==").unwrap(),
 		};
 		verify_rrsig(&ds_rrsig, &root_dnskeys, com_ds.iter().collect()).unwrap();
 		let dnskeys = vec![DnsKey {
 			name: "com.".try_into().unwrap(), flags: 256, protocol: 3, alg: 13,
-			pubkey: base64::decode("o6onp+t66olg3PFhuIXaaatogT3OrqHrqt48IkYGuxwW8tSnQVMGyO+TSmp8sTRtkD9km+N/VQvvtqVM8ra9/Q==").unwrap(),
+			pubkey: base64::decode("vBLLq7dP9BoGpst/jDPHSoy1MHEYoXggjw+7v2yjzLWZg6CadVc4aIUSF2VO2o0Gm0eAIAgOt8seZnzFOEDBcQ==").unwrap(),
 		}, DnsKey {
 			name: "com.".try_into().unwrap(), flags: 257, protocol: 3, alg: 13,
 			pubkey: base64::decode("tx8EZRAd2+K/DJRV0S+hbBzaRPS/G6JVNBitHzqpsGlz8huE61Ms9ANe6NSDLKJtiTBqfTJWDAywEp1FCsEINQ==").unwrap(),
 		}];
 		let dnskey_rrsig = RRSig {
 			name: "com.".try_into().unwrap(), ty: DnsKey::TYPE, alg: 13, labels: 1, orig_ttl: 86400,
-			expiration: 1787234555, inception: 1785938255, key_tag: 19718, key_name: "com.".try_into().unwrap(),
-			signature: base64::decode("+mh5ldazL68oULmaud6VQrHXYpcjbUZ8sJLBlc8HWf4jaB7TXCSsnUCQhxpZ9wtemVxj7TptSGsAhHXEvrgpvw==").unwrap(),
+			expiration: 1797606155, inception: 1796309855, key_tag: 19718, key_name: "com.".try_into().unwrap(),
+			signature: base64::decode("2rmdtsr56ewEX0/pxWHD7og07QfxoxwDjpuodD1ZRjJTNp2w/EjS23/O/5kE587Ao3ylbFq3ppzZkuLBAP2w2w==").unwrap(),
 		};
 		verify_dnskeys([&dnskey_rrsig], &com_ds, dnskeys.iter().collect()).unwrap();
 		let rrs = vec![com_ds.pop().unwrap().into(), ds_rrsig.into(),
@@ -681,66 +681,71 @@ mod tests {
 	fn ninja_dnskey() -> (Vec<DnsKey>, Vec<RR>) {
 		let root_dnskeys = root_dnskey().0;
 		let mut ninja_ds = vec![DS {
-			name: "ninja.".try_into().unwrap(), key_tag: 46082, alg: 8, digest_type: 2,
-			digest: Vec::from_hex("C8F816A7A575BDB2F997F682AAB2653BA2CB5EDDB69B036A30742A33BEFAF141").unwrap(),
+			name: "ninja.".try_into().unwrap(), key_tag: 64022, alg: 8, digest_type: 2,
+			digest: Vec::from_hex("A8B37F2A5F285BD6F9B5DDB406382A70CDB256F5B0D7D517C3AE71BF1676824F").unwrap(),
 		}];
 		let ds_rrsig = RRSig {
 			name: "ninja.".try_into().unwrap(), ty: DS::TYPE, alg: 8, labels: 1, orig_ttl: 86400,
-			expiration: 1787115600, inception: 1785988800, key_tag: 57780, key_name: ".".try_into().unwrap(),
-			signature: base64::decode("tCn+vWmRGtTe0aAIajh5+u0FDgs4u7+RLIkXyzjoE5RQ1wm9yO2pQDaGAvXZFI/gpu1AI0JRDHg8Wt5Pwcu6ng7UrhhrPEvATfTbPqRXVBix7GGbm7r3RjgNZriSBSJpP9ehiI56Ay/32TN1ejS5LfcLq0kCZX1MTh4vEhjy0vSzaf7f3QiyhUcTeg+1x+o2kVCKbvtsrTWhJXpt0Y5KGN/VaUUlMw80XTK42heYBz0U4OBZVhiYDem9uBozH2q0/8FxbAMqhLUuMcZNq1cSQ23LeuzbpvpjIul4dI3R0p2kCCIZx/weNGjVbsPNBt0FwVqeBCKaD7lUaMAiKBGqpQ==").unwrap(),
+			expiration: 1797742800, inception: 1796616000, key_tag: 8763, key_name: ".".try_into().unwrap(),
+			signature: base64::decode("QkGMw5JTGh5ztQx/AMZXwIIC/P0Kv1K/9biucyCbBPSFF5DSwSl9UWRqX/M1YDvrk0KeTsHUfxBhGPUbn5AytmAPGaCKjJsZpwEsB8gc6cXiz61FSCulr4t79x6cS7hbEEHlp33U6F3qKZx8ZcioRFmN4dr3MbWD5dPYl9nBfOJj9i8MrwY6ZSWYpjLXOE2kOHWWwe/iMPP+WhC9l1z5JgB/R02lcwc3Fzk7DP+q7SlvcPSIo/v/3kjYlJxf75Iz9A2vDjTAkThXkLrtDziwShKR40jZjzsKh4dVzURTgoIwd/0HW2Sas0IeoVLwD6abu22JkUS2roVGJQiKD3bj9Q==").unwrap(),
 		};
 		verify_rrsig(&ds_rrsig, &root_dnskeys, ninja_ds.iter().collect()).unwrap();
 		let dnskeys = vec![DnsKey {
 			name: "ninja.".try_into().unwrap(), flags: 256, protocol: 3, alg: 8,
-			pubkey: base64::decode("AwEAAcEhG/hFkNTJK5wLP7a1xXzT076x5qG24PPISw5r+JSD9mS0mcaZX+87tmOmuiKPvxAZj14nnMjcHA4J/n2RTJkofPZ+SLASOxg/mngB2trNdFEUhmEbisqE7UOuPQD55C6jee4tJ9Xs0thHEXlN3gO6MJj0+jk17skLJuH4P+td").unwrap(),
+			pubkey: base64::decode("AwEAAcIjtdaK13yUcXU1GMXKG8SnM11psHs38LNFEnvhWS0OUuMyfG6XKAKs0vaaDMYpwnDfSDMr0A3S3QcAK5nS7v7uQKM/hcd0d24vJ4Z7jN4eTPLqG2tNAnHpzgDfrdC9bRneeR4bdk9cP3rKTl/tb1wAdaRaAtVTpEL60GMvBjid").unwrap(),
 		}, DnsKey {
 			name: "ninja.".try_into().unwrap(), flags: 256, protocol: 3, alg: 8,
-			pubkey: base64::decode("AwEAAc2FxKHX6CerPDnSAS8XKiERe1LU4K6Du1QW8WpR3c7D/6LWLnNQpNbRTZl/NIoAcoQ9sOLl2zvOMUR7KCBpC7DYvmG+Nh8dzwYWlI+rIZj9UUyy2f+9QB6gVMPeqF49vTzibNxeZf7ftiTHKi3ubcMYZdTA4JOdlX6hUL3w7+69").unwrap(),
+			pubkey: base64::decode("AwEAAd1XO8HSmONX994FJktLwUpqzZfXnP5fRv7Wvv8E28Z0xaJ0FobRyjmQQUPqh+qCowytHDAKx9ZLuezBAqBfzSyjl8cETbwgnULI6+/wkuxXUCpwKnnQS79cMNqIqb/WZGs/S2AvuPPpKa382gdfMe/7PxekrTyWNvl+mxM1PLVV").unwrap(),
+		}, DnsKey {
+			name: "ninja.".try_into().unwrap(), flags: 257, protocol: 3, alg: 8,
+			pubkey: base64::decode("AwEAAZT/L8zu90C2hYbM6ny6pqBMG7j3+tIYK69V/ATzUFJRoJTZVVtdNZ/etHL6GE71HcR1MDJa7jL87riOSR/tJ6tkhQMLo+UQKnS0RfMZ8VRok3qpgc6DEgL1a/UY6QLwLq4iFTEpJ6Vdr+wO3VisF4SjE/1HMyUKCuiimn/L+gZt6z9RpaOZZRRPzgwpc9cnVwuJ8rjGbasjINrqLZIpWnz0O3tZ3SDO5K5kjNOdfkJ5yavFJ5tcOg3gTCvMd/iAXhl2pgSK9CcoUOMkj8vJAG5NNKLsCKBLZG6+ad5hpDeITR8YShzcCWwplGBEg1BfkhfWVH0/TcALWhNfyoj3YPM=").unwrap(),
 		}, DnsKey {
 			name: "ninja.".try_into().unwrap(), flags: 257, protocol: 3, alg: 8,
 			pubkey: base64::decode("AwEAAcceTJ3Ekkmiez70L8uNVrTDrHZxXHrQHEHQ1DJZDRXDxizuSy0prDXy1yybMqcKAkPL0IruvJ9vHg5j2eHN/hM8RVqCQ1wHgLdQASyUL37VtmLuyNmuiFpYmT+njXVh/tzRHZ4cFxrLAtACWDe6YaPApnVkJ0FEcMnKCQaymBaLX02WQOYuG3XdBr5mQQTtMs/kR/oh83QBcSxyCg3KS7G8IPP6MQPK0za94gsW9zlI5rgN2gpSjbU2qViGjDhw7N3PsC37PLTSLirUmkufeMkP9sfhDjAbP7Nv6FmpTDAIRmBmV0HBT/YNBTUBP89DmEDsrYL8knjkrOaLqV5wgkk=").unwrap(),
 		}];
 		let dnskey_rrsig = RRSig {
 			name: "ninja.".try_into().unwrap(), ty: DnsKey::TYPE, alg: 8, labels: 1, orig_ttl: 3600,
-			expiration: 1787414103, inception: 1785596103, key_tag: 46082, key_name: "ninja.".try_into().unwrap(),
-			signature: base64::decode("gx365BoyGgZpy1zqP9Ih8MAx0/SG0e5v1OR7Z7ecXONuufBne0ksny8IoMY7fxEj1Fug/7CJwJMqN1AICPVgK45u9wAPGMlIp552cTaQEw+YIoeOpYaIt5XbQ7xkbVTjoXNkMJQUam1cQrodQzvd5U6AlfoTAPAgWYzVXnbGFOeOjTNqmetf3hz13qDX5zNhG4TJOdOvdLplYXEpGZR+2CMRZTBguuwXEVTWVo9+Cyet+aKNQN0vx9aRanY6PMqbXgNxDFtFlBkqAdaESI2/6gz4QkDDZbG2R357wNqHM82FQdAu2FBSqH4NkhP0OBV6xTJ2EQrmwVsAz7R7rJOk3A==").unwrap(),
+			expiration: 1798389587, inception: 1796569787, key_tag: 64022, key_name: "ninja.".try_into().unwrap(),
+			signature: base64::decode("fUMN0FlaGh5wR731mtHO1wPz0/n6gWo4sXJodk0f5ep62nbnmA2Xmp8tVLdi89ws4JjUtIJI35k3B6YKcZXn3lGs95x0wFmwXY27la4NMdFfaB5VPWoTfeqoYFy0qc3ZIYa+cR33rZoxoKg1yOGfHWTwCD0hTJunSzxtUCXxaPcPOGVmCRR35fhSnR2nnkaOqDyDVa0uP4LwJN2EoYp6k4icvpCBBtTmTyIWSxrBHfQGy9x+gLaBPHiy1Z04gsxbULXV7LC4vQLdFyW3RVoTYKnSOEkzGywXPpg5ZX7+Bq/E408nechQzQm9cQafZaOkc/hoR/1n3Rs3C6LvYu86hg==").unwrap(),
 		};
 		verify_dnskeys([&dnskey_rrsig], &ninja_ds, dnskeys.iter().collect()).unwrap();
 		let rrs = vec![ninja_ds.pop().unwrap().into(), ds_rrsig.into(),
 			dnskeys[0].clone().into(), dnskeys[1].clone().into(), dnskeys[2].clone().into(),
-			dnskey_rrsig.into()];
+			dnskeys[3].clone().into(), dnskey_rrsig.into()];
 		(dnskeys, rrs)
 	}
 
 	fn mattcorallo_dnskey() -> (Vec<DnsKey>, Vec<RR>) {
 		let com_dnskeys = com_dnskey().0;
+		// Note that mattcorallo.com. is in the middle of an algorithm rollover, with a DS for its new
+		// algorithm 14 KSK published before the KSK itself is.
 		let mattcorallo_ds = vec![DS {
 			name: "mattcorallo.com.".try_into().unwrap(), key_tag: 9033, alg: 13, digest_type: 2,
 			digest: Vec::from_hex("282511C1378832188575A172F29A89C09AC28C826FC4FE78534D4C6DF5EED2F0").unwrap(),
 		}, DS {
-			name: "mattcorallo.com.".try_into().unwrap(), key_tag: 58101, alg: 13, digest_type: 2,
-			digest: Vec::from_hex("F0E161567D468087FF27B051ABC94476178A7CB635DA1AA705E05C77CA81DE52").unwrap(),
+			name: "mattcorallo.com.".try_into().unwrap(), key_tag: 34397, alg: 14, digest_type: 2,
+			digest: Vec::from_hex("2A16FF537A2036826C235DB52DB7F29929DACE5B3474E952D97E374C4C61F7D2").unwrap(),
 		}];
 		let ds_rrsig = RRSig {
 			name: "mattcorallo.com.".try_into().unwrap(), ty: DS::TYPE, alg: 13, labels: 2, orig_ttl: 86400,
-			expiration: 1786415920, inception: 1785806920, key_tag: 41446, key_name: "com.".try_into().unwrap(),
-			signature: base64::decode("e0j29NIzuHAvtSKf04LKShm2vVOiwkKlluoXyTsq9yB+prqyJ/RTU4Na/ZBHuH0ygnQUET6C5SEaQuM5gUd9+w==").unwrap(),
+			expiration: 1797088249, inception: 1796479249, key_tag: 65344, key_name: "com.".try_into().unwrap(),
+			signature: base64::decode("QPFVzJfLbO9xBCEU2pjZ86dgZ2o0HKUYu6UxtQjNEqCTxgXimq0heMKJDffl6O8ac6/YOW/fx9sTRsdVA1s2NA==").unwrap(),
 		};
 		verify_rrsig(&ds_rrsig, &com_dnskeys, mattcorallo_ds.iter().collect()).unwrap();
 		let dnskeys = vec![DnsKey {
 			name: "mattcorallo.com.".try_into().unwrap(), flags: 256, protocol: 3, alg: 13,
-			pubkey: base64::decode("eEAgU/iS8VR7ubg5lArqTACdBHxK8ERx5TpTWCw9wc25pe2JiN0/iN3QgfmOBs6AUpVu+iF36abdUdct/TRLjQ==").unwrap(),
+			pubkey: base64::decode("m9LZbvh8UUemeRlXAJgjcV8Ko67pVo4RDUFVhuMXop0ZaiaTYP1yKmT5o/qosbUKBJrKSoelPZbpMRVebeUgOg==").unwrap(),
 		}, DnsKey {
 			name: "mattcorallo.com.".try_into().unwrap(), flags: 256, protocol: 3, alg: 13,
-			pubkey: base64::decode("yPAeYPanlAxAHZ9rb7LAqP2LrTZYVhECybfwXqn84b1kvhtBCS22I++mTIcYd681BKwv6WazOi03h8se5mK/KA==").unwrap(),
+			pubkey: base64::decode("zrI6evZLOabgsbcgxlJjsUE0bSk2/ZigBwCWYqlDbqVXUwUQzuxMlGXw585UypnWYilpXMrbWx2yVp3kKM1M+g==").unwrap(),
 		}, DnsKey {
 			name: "mattcorallo.com.".try_into().unwrap(), flags: 257, protocol: 3, alg: 13,
 			pubkey: base64::decode("yN2riWFvCTElBchzLyt0U1RjCcXW+evRcq7Ap5EU6gOacleOXft49H2oQDcRqK6C/dJDPbZ52EB5C1WlIYDY4Q==").unwrap(),
 		}];
 		let dnskey_rrsig = RRSig {
 			name: "mattcorallo.com.".try_into().unwrap(), ty: DnsKey::TYPE, alg: 13, labels: 2, orig_ttl: 604800,
-			expiration: 1787071850, inception: 1785856850, key_tag: 9033, key_name: "mattcorallo.com.".try_into().unwrap(),
-			signature: base64::decode("njvuObzGh/mdUjX5mmJKI+hw7ByPlKe6OKI5m/zhQloLXEg9DUxgS2ShV+twWZuuun5x7RXs1FzEIHxf8W6ikQ==").unwrap(),
+			expiration: 1797704464, inception: 1796489464, key_tag: 9033, key_name: "mattcorallo.com.".try_into().unwrap(),
+			signature: base64::decode("TCngkRuy4Rmu7RC395MfNFS55mE3x3lKwkAlAUxhj5Hn3Qo4BJWOIqrYksLL/f3JBYzi1fvy0RHLp22tMdfRxA==").unwrap(),
 		};
 		verify_dnskeys([&dnskey_rrsig], &mattcorallo_ds, dnskeys.iter().collect()).unwrap();
 		let rrs = vec![mattcorallo_ds[0].clone().into(), mattcorallo_ds[1].clone().into(),
@@ -750,7 +755,10 @@ mod tests {
 		(dnskeys, rrs)
 	}
 
-	fn mattcorallo_txt_record() -> (Vec<Txt>, RRSig) {
+	/// Returns the TXT records, the RRSig over them by the zone's (published) ZSK, and an RRSig
+	/// over them by the zone's new algorithm 14 ZSK, which has not yet been published in the
+	/// zone's DNSKEY set.
+	fn mattcorallo_txt_record() -> (Vec<Txt>, RRSig, RRSig) {
 		let txts = vec![Txt {
 			name: "matt.user._bitcoin-payment.mattcorallo.com.".try_into().unwrap(),
 			data: "as long as it doesn't start with bitcoin:, other records should be ignored".try_into().unwrap(),
@@ -760,11 +768,17 @@ mod tests {
 		}];
 		let txt_rrsig = RRSig {
 			name: "matt.user._bitcoin-payment.mattcorallo.com.".try_into().unwrap(),
-			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 3600, expiration: 1787055757,
-			inception: 1785840757, key_tag: 41141, key_name: "mattcorallo.com.".try_into().unwrap(),
-			signature: base64::decode("u1Sl6uNJvSZcxoEsew6/MM7GI8smdPkuDSS26t8tEiFece6d8ezI6wcalSbkLKObXeUmdbW5lHZjnBKkUck3MA==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 3600, expiration: 1797796865,
+			inception: 1796581865, key_tag: 42032, key_name: "mattcorallo.com.".try_into().unwrap(),
+			signature: base64::decode("pxSaFV2+kv6btIsWKhAaJzS9U3uOqEE9Lie1qEQjbjYHFtp5FyF/HBMpgMLuqrRLlTRwLm9pw+GnEdZ9dgZ6EQ==").unwrap(),
 		};
-		(txts, txt_rrsig)
+		let unpublished_key_txt_rrsig = RRSig {
+			name: "matt.user._bitcoin-payment.mattcorallo.com.".try_into().unwrap(),
+			ty: Txt::TYPE, alg: 14, labels: 5, orig_ttl: 3600, expiration: 1797642666,
+			inception: 1796427666, key_tag: 1476, key_name: "mattcorallo.com.".try_into().unwrap(),
+			signature: base64::decode("z5gzaorqQPv2ucZ8lz8bUhFf5+DbICLiCwi7xTKG4f5gSSN9Gilvd7AxVP7CbCrEycwN1NbcFtTTHqzLsSVXz6EwUtryx62le0w73vSSVG5w0h63Pztx92AzNhGOLYmx").unwrap(),
+		};
+		(txts, txt_rrsig, unpublished_key_txt_rrsig)
 	}
 
 	fn cloudflare_dnskey() -> (Vec<DnsKey>, Vec<RR>) {
@@ -775,8 +789,8 @@ mod tests {
 		}];
 		let ds_rrsig = RRSig {
 			name: "cloudflare.com.".try_into().unwrap(), ty: DS::TYPE, alg: 13, labels: 2, orig_ttl: 86400,
-			expiration: 1786582833, inception: 1785973833, key_tag: 41446, key_name: "com.".try_into().unwrap(),
-			signature: base64::decode("bj58c8zJI4N/l6M0CzR5/ANQTZBlUAzuxeBcz1Nt4M2B2UPM3LoYXQ8ASYZli5caWIkVq2B2kHs0N3dxmu2sUg==").unwrap(),
+			expiration: 1796950947, inception: 1796341947, key_tag: 65344, key_name: "com.".try_into().unwrap(),
+			signature: base64::decode("I+kV013JmZyQFN80inb1If/Svgkgj+0QI4goulVmnPvRXqCb+5Y6nvmXjJmQQH9GCvWkqMAcqYBHxXQQuDKrHQ==").unwrap(),
 		};
 		verify_rrsig(&ds_rrsig, &com_dnskeys, cloudflare_ds.iter().collect()).unwrap();
 		let dnskeys = vec![DnsKey {
@@ -788,8 +802,8 @@ mod tests {
 		}];
 		let dnskey_rrsig = RRSig {
 			name: "cloudflare.com.".try_into().unwrap(), ty: DnsKey::TYPE, alg: 13, labels: 2, orig_ttl: 3600,
-			expiration: 1790916935, inception: 1785646535, key_tag: 2371, key_name: "cloudflare.com.".try_into().unwrap(),
-			signature: base64::decode("14eL8GoAJFkezWYWQr6pcVSq55HRaaykMGstMqOW1bHXDb3Ll0gYj79po1sBCvqUAFEYXZmIBVcYfSytQ63MPw==").unwrap(),
+			expiration: 1801284941, inception: 1796014541, key_tag: 2371, key_name: "cloudflare.com.".try_into().unwrap(),
+			signature: base64::decode("v0sXcpVRdwnpzCusR1eT5ZM9QQhPvEWB+JgsOwgtMqYEGAsUagZ36Ryl+PTjbEcHXkZurPmm4GlOq24gQAErFA==").unwrap(),
 		};
 		verify_dnskeys([&dnskey_rrsig], &cloudflare_ds, dnskeys.iter().collect()).unwrap();
 		let rrs = vec![cloudflare_ds.pop().unwrap().into(), ds_rrsig.into(),
@@ -805,44 +819,44 @@ mod tests {
 		};
 		let nsec_rrsig = RRSig {
 			name: "online_signing_test.cloudflare.com.".try_into().unwrap(),
-			ty: NSec::TYPE, alg: 13, labels: 3, orig_ttl: 300, expiration: 1786137946,
-			inception: 1785957946, key_tag: 34505, key_name: "cloudflare.com.".try_into().unwrap(),
-			signature: base64::decode("wUIukIrWxEzb0SJOTEC7Kg7e/SbDzIIGZMWfOS7/IpToUYGuJj1Io13ufs5shP4MnfAAWxrfFLa6asyurF0OFg==").unwrap(),
+			ty: NSec::TYPE, alg: 13, labels: 3, orig_ttl: 300, expiration: 1796738053,
+			inception: 1796558053, key_tag: 34505, key_name: "cloudflare.com.".try_into().unwrap(),
+			signature: base64::decode("/oFr0shf1G8Jv/iUBbj0GC+aixBukZDn7NQvzrb7TFpNmi8w2Y46gwyqQXQaaosQ3baLzX2Voq+9NVAvgbMx5A==").unwrap(),
 		};
 		(nsec, nsec_rrsig)
 	}
 
 	fn bitcoin_ninja_dnskey() -> (Vec<DnsKey>, Vec<RR>) {
 		let ninja_dnskeys = ninja_dnskey().0;
-		let bitcoin_ninja_ds = vec![DS {
-			name: "bitcoin.ninja.".try_into().unwrap(), key_tag: 29036, alg: 13, digest_type: 2,
-			digest: Vec::from_hex("3F7AD5A303E9C1CD1474B8DF2AE56F3F82DA8637CA55DB4D9A2BB85960CA698E").unwrap(),
-		}, DS {
+		let mut bitcoin_ninja_ds = vec![DS {
 			name: "bitcoin.ninja.".try_into().unwrap(), key_tag: 30142, alg: 13, digest_type: 2,
 			digest: Vec::from_hex("FB445ADFE3314DAAE4884B53592BED42DF1DD0B147B5930E8B16AF2AEAE94504").unwrap(),
 		}];
 		let ds_rrsig = RRSig {
 			name: "bitcoin.ninja.".try_into().unwrap(), ty: DS::TYPE, alg: 8, labels: 2, orig_ttl: 3600,
-			expiration: 1787414103, inception: 1785596103, key_tag: 19731, key_name: "ninja.".try_into().unwrap(),
-			signature: base64::decode("n1wGkPRW8dbBvCD55EAMHR4WaZAxcXJW9Se8xUFr/D3qtJt6ydH5X/+9TqQMvgU/LYcWc0FeIKun5pTLzbDOkufEYfbE3tu+diI9y53zw6qjj0i2NRCj4BdyQletGVDqFfBKQIMs8lrwa+8eqm0lut30iOvu8FyS5RpyISwMkLw=").unwrap(),
+			expiration: 1797971770, inception: 1796151970, key_tag: 62616, key_name: "ninja.".try_into().unwrap(),
+			signature: base64::decode("j4vltlIXN5FYIMeVWy9+qSdd38xbbFQLtImR3irBpHMGCrcyT8WtIBb12mezz+9Be/fEY4cGkx5c0NEjHuKTPp3Jd89ivmPjz13vnj9k7eYdM74lEgKU6EAc+PcR0gZIUQmD0xCFSho2WDE/Ecbi9pNp+vFxN5FYPr5Y66OepnQ=").unwrap(),
 		};
 		verify_rrsig(&ds_rrsig, &ninja_dnskeys, bitcoin_ninja_ds.iter().collect()).unwrap();
 		let dnskeys = vec![DnsKey {
 			name: "bitcoin.ninja.".try_into().unwrap(), flags: 256, protocol: 3, alg: 13,
-			pubkey: base64::decode("jQGaU+vc1XEIa4507tYhI7tVsKUp+Bd3zdtNMVVxIWSW0QJlJvsXBLnsw+vLHL9HYtYN68ECo1eInYfYk1fILg==").unwrap(),
+			pubkey: base64::decode("MQdp0/vIOUlwYVmOL7QSkkeoVM+RKXIDiQ58oGr5STkqE7sUw+F2PEQQV8/VXmSNAnuqET+cGLg6L1o+CVsqiQ==").unwrap(),
+		}, DnsKey {
+			name: "bitcoin.ninja.".try_into().unwrap(), flags: 256, protocol: 3, alg: 13,
+			pubkey: base64::decode("5kpvz9OrXPSyx3ChYUkdFSfRn8IBygz0daLcyFWRIdilW1caVAg194CyTdXyNvsQ5u7qaiDJczv+ipOPp6tB0w==").unwrap(),
 		}, DnsKey {
 			name: "bitcoin.ninja.".try_into().unwrap(), flags: 257, protocol: 3, alg: 13,
 			pubkey: base64::decode("T0XjCLwz4dUK2iOKsFAo3j2CW0nEumfvpA5w6gKAAujcD11ewT/6+aRIejB64LG2HGw6J14wiRvxq7uREj972g==").unwrap(),
 		}];
 		let dnskey_rrsig = RRSig {
 			name: "bitcoin.ninja.".try_into().unwrap(), ty: DnsKey::TYPE, alg: 13, labels: 2, orig_ttl: 604800,
-			expiration: 1786846836, inception: 1785631836, key_tag: 30142, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("3jrUWhXokJjCCqhUbE6pac2cYHhW+gjZToZh7MaEWz+avKFHh8gC4BleAcrLUCAspemmNbGPU2ZMhW6L9w4o0w==").unwrap(),
+			expiration: 1797826746, inception: 1796611746, key_tag: 30142, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("sWjpEZnzsqsFWZc6ajvqo/+jVfwP+QROcuhGhjiJpWNUN37wd8lBIYOo7jj7+tuqB+x1uFSa1fVEQ9irxRZC6w==").unwrap(),
 		};
 		verify_dnskeys([&dnskey_rrsig], &bitcoin_ninja_ds, dnskeys.iter().collect()).unwrap();
-		let rrs = vec![bitcoin_ninja_ds[0].clone().into(), bitcoin_ninja_ds[1].clone().into(),
-			ds_rrsig.into(),
-			dnskeys[0].clone().into(), dnskeys[1].clone().into(), dnskey_rrsig.into()];
+		let rrs = vec![bitcoin_ninja_ds.pop().unwrap().into(), ds_rrsig.into(),
+			dnskeys[0].clone().into(), dnskeys[1].clone().into(), dnskeys[2].clone().into(),
+			dnskey_rrsig.into()];
 		(dnskeys, rrs)
 	}
 
@@ -853,9 +867,9 @@ mod tests {
 		};
 		let txt_rrsig = RRSig {
 			name: "txt_test.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787178279,
-			inception: 1785963279, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("MtmxM8RekiyS716n4Oz4dmiO32VfHtdLoWVwMPD7o7hwAo3TZoFSi1QOmHEFsrn/wtjghuZTBz/IwVY/3Os1CQ==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("VayxwIQcG3upoX/FhTWXS91vQx0Gr4vlE8GujjSPQOL9NIDQXob0tSHzY7ZCar4irVB0wZ+tdA4Rj7lVwcvBLA==").unwrap(),
 		};
 		(txt_resp, txt_rrsig)
 	}
@@ -867,9 +881,9 @@ mod tests {
 		};
 		let cname_rrsig = RRSig {
 			name: "cname_test.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: CName::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787178279,
-			inception: 1785963279, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("67U3kvg35HyzESYD4oQ6NtIklzuMUDGkmrP+Bu0Yt0ZWJ249a1+pOMD3IiltgV+kidT6e/17d1HUM7zIKROAJA==").unwrap(),
+			ty: CName::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("0OP2GLxKslcCSXT+srqAC1w0+B7yqoYRcU63gSi/OGkB10J4naYWvHaK7FVz3lTLXcZQ2KF6JuuuPLaG5ur55g==").unwrap(),
 		};
 		(cname_resp, cname_rrsig)
 	}
@@ -881,9 +895,9 @@ mod tests {
 		};
 		let dname_rrsig = RRSig {
 			name: "dname_test.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: DName::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787178279,
-			inception: 1785963279, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("vxE+K/VVKWpnTPGSDYavj2WTWxCti4TV3KAhzExSaEQBCHbTh7qTptUT33mnOanYtcRV5X46IQRNqZUlHRrDtw==").unwrap(),
+			ty: DName::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("gA6Hl/A35L/mxyYUJtKuquZsPuMKrzKyzCllx0heCV8rf1/Vr6nfeKjfOrkuapSdfTNRwaUhcI30bvJwvA4piA==").unwrap(),
 		};
 		(dname, dname_rrsig)
 	}
@@ -895,9 +909,9 @@ mod tests {
 		};
 		let sibling_rrsig = RRSig {
 			name: "notdname_test.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787258898,
-			inception: 1786043898, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("CTnx0YktprRMA14f434Zwyu9NBYxti3NOfIcv5cPCnJxQvU7UmOOuBMtKpnSvvJBKpsbhXfnZCZFazG1Z6fdow==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("VOa8PdOTWl9jQFK7gatqY5DAPfGWRqGI9ZchoE8bI7Lsfc1m/Jwn6r1lHW+HpKEEuTKY7+J0HW9L/k2emYb53w==").unwrap(),
 		};
 		let redirected = Txt {
 			name: "notcname_wildcard_test.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
@@ -905,9 +919,9 @@ mod tests {
 		};
 		let redirected_rrsig = RRSig {
 			name: "notcname_wildcard_test.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787258898,
-			inception: 1786043898, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("uwLsAhkqQHwafsp+mt5X0cwbNXEuIM0zCT+qEJaC65TxS5FNi9PFOS8zo730q70W53OMvDBSkw6xKdf4/mEsSg==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("lLWmBVc2l7skk3T5cJ9SPxvokBv0Ae6KUG7CH6ws2Wi88GabxCiGPyJBqDNdXb0K39uVP71n9XTLDEuCFG9R8Q==").unwrap(),
 		};
 		(sibling, sibling_rrsig, redirected, redirected_rrsig)
 	}
@@ -940,9 +954,9 @@ mod tests {
 		}];
 		let rrsig = RRSig {
 			name: "txt_sort_order.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787178279,
-			inception: 1785963279, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("EllHDC5WHigdu+L4HfKRN3wpXz+lfMLJim+qrIE8DTMvrkiNUFHHLnuayOihrl13MJ5FQPWsX3HgPCKfThvYjg==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("W6QSQ1co6r3nrX4I9h3d+Fs5jZgCrvoFdVEnDK7jOQazQgfLqy7Q6olcoN9i5r+JN0RaNMcechpDFzSap29VzA==").unwrap(),
 		};
 		(txts, rrsig)
 	}
@@ -956,21 +970,21 @@ mod tests {
 		};
 		let txt_rrsig = RRSig {
 			name: name.clone(),
-			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787178279,
-			inception: 1785963279, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("4oXWLvyfOvNunXWIWNEDDTjSKV6N7o8l4DAaZYT9xz0cqfaT2qA0iQ3JeIqwBsKGWVejPHlNhBvdd71Mfo1ZUw==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("lYrb++ISo2eIkl0lp88/zFSbLlu98aHEi0B3xA/Ieo5tI8cyvemKiF1cZ4BDZps/ro7ydUorW3FMHoxm6dV3YA==").unwrap(),
 		};
 		let nsec3 = NSec3 {
-			name: "gtcdha57vlrv1q1qrjf7vujvlfajtasp.bitcoin.ninja.".try_into().unwrap(),
-			hash_algo: 1, flags: 0, hash_iterations: 0, salt: Vec::from_hex("057B0C54D4647530").unwrap(),
-			next_name_hash: Vec::from_hex("958BD48D5AED2B834731866E15F2751AE7A920C9").unwrap(),
+			name: "us0sc1v0jgfm30ffteaia60ui51mots6.bitcoin.ninja.".try_into().unwrap(),
+			hash_algo: 1, flags: 0, hash_iterations: 0, salt: Vec::from_hex("836ACEDCFC7AD495").unwrap(),
+			next_name_hash: Vec::from_hex("090979945B7DBEF054036503F2EDE993BA0DF715").unwrap(),
 			types: NSecTypeMask::from_types(&[16, 46]),
 		};
 		let nsec3_rrsig = RRSig {
-			name: "gtcdha57vlrv1q1qrjf7vujvlfajtasp.bitcoin.ninja.".try_into().unwrap(),
-			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60, expiration: 1787229760,
-			inception: 1786014760, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("trwirnNf4Z4MKuUGQhD6ylyGF7zeOJdPuJeogKJ0bwH7dr9qcAQy9ZhaZI5TwdDhd2g85JvJ8hLGCjO5LzNCMQ==").unwrap(),
+			name: "us0sc1v0jgfm30ffteaia60ui51mots6.bitcoin.ninja.".try_into().unwrap(),
+			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60, expiration: 1797852068,
+			inception: 1796637068, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("uv9O0SbcZeQV34acZM/qatV3RnHhjzqV3ho1xiPqgtdRmSAokYoAduETTcp8PQtCtLHgxwjv+npxWr8FTMkuEg==").unwrap(),
 		};
 		(txt_resp, txt_rrsig, nsec3, nsec3_rrsig)
 	}
@@ -982,22 +996,22 @@ mod tests {
 		};
 		let cname_rrsig = RRSig {
 			name: "asdf.cname_wildcard_test.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: CName::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1787178279,
-			inception: 1785963279, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("zZ/uy4AS7tPB1mjW0qAiRe7eqaI54VOt9MIeaQcjL+xls+OBK9Agtp2t9Z0bmyr5/7wo4l2uIKTFEYQyV4XSRg==").unwrap(),
+			ty: CName::TYPE, alg: 13, labels: 4, orig_ttl: 30, expiration: 1797808865,
+			inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("ImZBxEn9VlHI5oPbxWQZWNGksJr65sN1ScJI4YpHZQkrhYt1GZEbokiHf9ZDWP0ydrrK/dKywMlQYgyOJXam7Q==").unwrap(),
 		};
 		let nsec3_a = NSec3 {
-			name: "g1ae0emluagb7uci39ts11cgoh4sk2l0.bitcoin.ninja.".try_into().unwrap(),
+			name: "cmt9r0in5hqqlgglpf6it4s443nc5br8.bitcoin.ninja.".try_into().unwrap(),
 			hash_algo: 1, flags: 0, hash_iterations: 0,
-			salt: Vec::from_hex("057B0C54D4647530").unwrap(),
-			next_name_hash: Vec::from_hex("832AF5BE3608C56209E4B83FD341299A4269854C").unwrap(),
+			salt: Vec::from_hex("836ACEDCFC7AD495").unwrap(),
+			next_name_hash: Vec::from_hex("688FFC461546D443505982BE43E8E2183513820A").unwrap(),
 			types: NSecTypeMask::from_types(&[1, 28, 46]),
 		};
 		let nsec3_a_rrsig = RRSig {
-			name: "g1ae0emluagb7uci39ts11cgoh4sk2l0.bitcoin.ninja.".try_into().unwrap(),
-			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60, expiration: 1787208167,
-			inception: 1785993167, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("sha0PpAzWuFHHXRa2umvNGYuZMy1JaLiDevBJyJmpsyLoskGBA5aLCvhXiQlT913pAPvhXzeXO7JkdPTTpjLag==").unwrap(),
+			name: "cmt9r0in5hqqlgglpf6it4s443nc5br8.bitcoin.ninja.".try_into().unwrap(),
+			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60, expiration: 1797853279,
+			inception: 1796638279, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("EeeYJCWZVWsQZUM24VvGn5LajzUpF3KBUH7etDd4DNEykzhxzvg1beiKIq7iswl4pogMqJV8U9qCqmKe69HaRA==").unwrap(),
 		};
 		let (txt_resp, txt_rrsig, nsec3_b, nsec3_b_rrsig) = bitcoin_ninja_wildcard_record("asdf");
 		(cname_resp, cname_rrsig, txt_resp, txt_rrsig,
@@ -1005,30 +1019,32 @@ mod tests {
 	}
 
 	fn bitcoin_ninja_x_domain_cname_wildcard_record() -> (CName, RRSig, NSec3, RRSig) {
-		let name = "wildcard.x_domain_cname_wild.dnssec_proof_tests.bitcoin.ninja.";
+		// Note that the name is picked such that its hash (with the zone's current NSEC3 salt) is
+		// above all of the zone's NSEC3 owner hashes, and thus covered by the wrapping NSEC3.
+		let name = "wildcardc.x_domain_cname_wild.dnssec_proof_tests.bitcoin.ninja.";
 		let cname = CName {
 			name: name.try_into().unwrap(),
 			canonical_name: "matt.user._bitcoin-payment.mattcorallo.com.".try_into().unwrap(),
 		};
 		let cname_rrsig = RRSig {
 			name: name.try_into().unwrap(), ty: CName::TYPE, alg: 13, labels: 4, orig_ttl: 30,
-			expiration: 1786663415, inception: 1785448415, key_tag: 62306,
+			expiration: 1797808865, inception: 1796593865, key_tag: 61426,
 			key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("HN8yF2eG5pUMWdUHBXK1PoUSTsCvJ89PrdvRIaTpOfdonxWUB4Mw093TefbGfXAWJYmLRRW4jd0B7LPIc3Jv7A==").unwrap(),
+			signature: base64::decode("8fg3oRxw2/Vv3dyhjXFNwqkZIRSTVNRAGD6DFqT/+f9S3EFxSvctexXCohtJvyGgHDBasFnl5Hubw22Pow9n2Q==").unwrap(),
 		};
 		let nsec3 = NSec3 {
-			name: "vpbup1es8cqpj16tgtgtas6fifbu8u73.bitcoin.ninja.".try_into().unwrap(),
+			name: "us0sc1v0jgfm30ffteaia60ui51mots6.bitcoin.ninja.".try_into().unwrap(),
 			hash_algo: 1, flags: 0, hash_iterations: 0,
-			salt: Vec::from_hex("180E9D1B9F24BAD7").unwrap(),
-			next_name_hash: Vec::from_hex("02417EDCE26669601E9407D9B0A0E3AB1741B8E8").unwrap(),
-			types: NSecTypeMask::from_types(&[33, RRSig::TYPE]),
+			salt: Vec::from_hex("836ACEDCFC7AD495").unwrap(),
+			next_name_hash: Vec::from_hex("090979945B7DBEF054036503F2EDE993BA0DF715").unwrap(),
+			types: NSecTypeMask::from_types(&[Txt::TYPE, RRSig::TYPE]),
 		};
 		let nsec3_rrsig = RRSig {
-			name: "vpbup1es8cqpj16tgtgtas6fifbu8u73.bitcoin.ninja.".try_into().unwrap(),
+			name: "us0sc1v0jgfm30ffteaia60ui51mots6.bitcoin.ninja.".try_into().unwrap(),
 			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60,
-			expiration: 1786974157, inception: 1785759157, key_tag: 62306,
+			expiration: 1797852068, inception: 1796637068, key_tag: 61426,
 			key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("F3GPW+yCZjHy8VA6BMhlH01ZyDHf94dD1r5bTN+AWDuDw2bPsCtVbrzvS0gNenxKBtOgg9kE3+WYiZkrGhaM5A==").unwrap(),
+			signature: base64::decode("uv9O0SbcZeQV34acZM/qatV3RnHhjzqV3ho1xiPqgtdRmSAokYoAduETTcp8PQtCtLHgxwjv+npxWr8FTMkuEg==").unwrap(),
 		};
 		(cname, cname_rrsig, nsec3, nsec3_rrsig)
 	}
@@ -1041,22 +1057,22 @@ mod tests {
 		};
 		let txt_rrsig = RRSig {
 			name: name.try_into().unwrap(), ty: Txt::TYPE, alg: 13, labels: 4, orig_ttl: 30,
-			expiration: 1786663415, inception: 1785448415, key_tag: 62306,
+			expiration: 1797808865, inception: 1796593865, key_tag: 61426,
 			key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("NvmdgkpvkZvnAOZbW9+XwJmV8HqMqreTKsLmrtC0q5GJI/26Z7u8PG3/hjPtEd5wShFfTd1xD3FYywOwkp682Q==").unwrap(),
+			signature: base64::decode("lYrb++ISo2eIkl0lp88/zFSbLlu98aHEi0B3xA/Ieo5tI8cyvemKiF1cZ4BDZps/ro7ydUorW3FMHoxm6dV3YA==").unwrap(),
 		};
 		let nsec3 = NSec3 {
-			name: "k0k9mke3fif9p0oq11707a2oe440utb4.bitcoin.ninja.".try_into().unwrap(),
+			name: "tmacfu83vnrm2cg2vf80a44rrvt759b1.bitcoin.ninja.".try_into().unwrap(),
 			hash_algo: 1, flags: 0, hash_iterations: 0,
-			salt: Vec::from_hex("180E9D1B9F24BAD7").unwrap(),
-			next_name_hash: Vec::from_hex("A62CCD9A3F946729008413B647E0E191E7713009").unwrap(),
+			salt: Vec::from_hex("836ACEDCFC7AD495").unwrap(),
+			next_name_hash: Vec::from_hex("F05D889F03C4B7E6680D14D0AB7A40CF81B36AB9").unwrap(),
 			types: NSecTypeMask::from_types(&[Txt::TYPE, RRSig::TYPE]),
 		};
 		let nsec3_rrsig = RRSig {
-			name: "k0k9mke3fif9p0oq11707a2oe440utb4.bitcoin.ninja.".try_into().unwrap(),
-			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60, expiration: 1786987366,
-			inception: 1785772366, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("WhCMAfJ1hZ+QsOXhbbwKpBk9VhsZdfYhjUMXcQHLDolrmj3SETPPAkMiGtm2oBdPXZeWrhpPEmNFnpquEgI3Fg==").unwrap(),
+			name: "tmacfu83vnrm2cg2vf80a44rrvt759b1.bitcoin.ninja.".try_into().unwrap(),
+			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60, expiration: 1797809242,
+			inception: 1796594242, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("qbpus1QZltLInce4/7kFGj5qXZtHG/TYvqfHlXZ1SE+ZzsOIsXSoSeNIaUGVNPrIFaom24as7HQ5YFX5eZAYEg==").unwrap(),
 		};
 		(txt, txt_rrsig, nsec3, nsec3_rrsig)
 	}
@@ -1067,18 +1083,18 @@ mod tests {
 	fn bitcoin_ninja_override_matching_nsec3(dnskeys: &[&DnsKey]) -> (NSec3, RRSig) {
 		let overridden = "override.wildcard_test.dnssec_proof_tests.bitcoin.ninja.";
 		let nsec3 = NSec3 {
-			name: "i35lj8ddq83urbvibgi143qtdiu5kqlp.bitcoin.ninja.".try_into().unwrap(),
+			name: "att7q7m04smfksaklqpogpd8ktos9iv4.bitcoin.ninja.".try_into().unwrap(),
 			hash_algo: 1, flags: 0, hash_iterations: 0,
-			salt: Vec::from_hex("180E9D1B9F24BAD7").unwrap(),
-			next_name_hash: crate::base32::decode("JO06SMGEHDFJ0I3MNHB1HMMNATA3TPIP").unwrap(),
+			salt: Vec::from_hex("836ACEDCFC7AD495").unwrap(),
+			next_name_hash: crate::base32::decode("B2Q5DR0TNM1HG02UPPRF17QOVR20O9FE").unwrap(),
 			types: NSecTypeMask::from_types(&[Txt::TYPE, RRSig::TYPE]),
 		};
 		let nsec3_rrsig = RRSig {
-			name: "i35lj8ddq83urbvibgi143qtdiu5kqlp.bitcoin.ninja.".try_into().unwrap(),
+			name: "att7q7m04smfksaklqpogpd8ktos9iv4.bitcoin.ninja.".try_into().unwrap(),
 			ty: NSec3::TYPE, alg: 13, labels: 3, orig_ttl: 60,
-			expiration: 1786987366, inception: 1785772366, key_tag: 62306,
+			expiration: 1797809242, inception: 1796594242, key_tag: 61426,
 			key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("fYjOjpA3JKI1AlVmpmDemxzGxksQ2t3k2ChO0YCNVkp1Z1tvc91pb2SIBC/AZak4Do4qNl7OK9SkFa4otkU4jQ==").unwrap(),
+			signature: base64::decode("xV9kPesJZ60yZ1bRsljOfUYFSRHSTVkRS/R8L4YB4ZIuwO4cyLXdU6Uf5O9t8poeSO0q2zJbqfRroHKvqwCoQw==").unwrap(),
 		};
 		verify_rrsig(&nsec3_rrsig, dnskeys.iter().copied(), vec![&nsec3]).unwrap();
 
@@ -1103,30 +1119,26 @@ mod tests {
 		}];
 		let ds_rrsig = RRSig {
 			name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(), ty: DS::TYPE, alg: 13, labels: 4, orig_ttl: 30,
-			expiration: 1787178279, inception: 1785963279, key_tag: 62306, key_name: "bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("a+selfmR4paAGLLAhJVT9x9tkCUDnmzM6yi40A6vKwB8G6vU4VR35gVfMgJjb3weWRAuk8AHoKDf4d0fTiESZA==").unwrap(),
+			expiration: 1797808865, inception: 1796593865, key_tag: 61426, key_name: "bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("zcXZENM4B6ONgg3myXGgSd8vCq5exl/T47tBoN6X7Mv1htnJTNLdNpl8LRHPrkxpxgrRIPB1mxmIW2kFohTz2A==").unwrap(),
 		};
 		verify_rrsig(&ds_rrsig, &bitcoin_ninja_dnskeys, bitcoin_ninja_ds.iter().collect()).unwrap();
 		let dnskeys = vec![DnsKey {
 			name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(), flags: 256, protocol: 3, alg: 13,
-			pubkey: base64::decode("cpJjguqPE/pALvfrer/FgTsU+Z/lqlzP0jR2uH1GJZ3XhScsAP2YLWwL+J+v0TQJNBBLxLIchjpxe7pYo0l16w==").unwrap(),
-		}, DnsKey {
-			name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(), flags: 256, protocol: 3, alg: 13,
-			pubkey: base64::decode("j4xLO1IMaoL6fNuB8lssMVTg4CvK8GZpyf5KVCSjmSueXJPMrpAvDvMpEgcrpi5nZr0CR132Sml9BT5E1cPVPg==").unwrap(),
+			pubkey: base64::decode("Gu2baG93HIBOKoUuQTouuxNTVKhMmiu3RLjDLqgVkUvFDdDSPLzokf5OVkN+fBiFoY4hQ3nt4KIc3gUFnG+iRg==").unwrap(),
 		}, DnsKey {
 			name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(), flags: 257, protocol: 3, alg: 13,
 			pubkey: base64::decode("MUnIhm31ySIr9WXIBVQc38wlSHHvYaKIOFR8WYl4O9MJBlywWeUdx16oGinCe2FjjMkUkKn9kV5zzWhGmrdIbQ==").unwrap(),
 		}];
 		let dnskey_rrsig = RRSig {
 			name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: DnsKey::TYPE, alg: 13, labels: 4, orig_ttl: 604800, expiration: 1786993013,
-			inception: 1785778013, key_tag: 8036, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("o+ve+8i6LwCpqZN5yS9CVsJOVIkjR5baM8Nf6m6HLp5Zfjkbi2ux3PjmwhKe7k1SitH29nK59xc5+8St4pO4iw==").unwrap(),
+			ty: DnsKey::TYPE, alg: 13, labels: 4, orig_ttl: 604800, expiration: 1797690053,
+			inception: 1796475053, key_tag: 8036, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("XZu9rVDK6uCSKI1ZiuYIaStpa9bVOohcyeZmipGS41MKlhOijPZc3w71of7cT1wY0uHKFy+RrIjMU/xxD9IiuA==").unwrap(),
 		};
 		verify_dnskeys([&dnskey_rrsig], &bitcoin_ninja_ds, dnskeys.iter().collect()).unwrap();
 		let rrs = vec![bitcoin_ninja_ds.pop().unwrap().into(), ds_rrsig.into(),
-			dnskeys[0].clone().into(), dnskeys[1].clone().into(), dnskeys[2].clone().into(),
-			dnskey_rrsig.into()];
+			dnskeys[0].clone().into(), dnskeys[1].clone().into(), dnskey_rrsig.into()];
 		(dnskeys, rrs)
 	}
 
@@ -1137,9 +1149,9 @@ mod tests {
 		};
 		let txt_rrsig = RRSig {
 			name: "a.nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1787000213,
-			inception: 1785785213, key_tag: 37278, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("+H03kpGz5pum4HmL1EgQXq8EF1QSbWsoiWA5NFWlX+bhd3mnQFZ8WyZzvkFI/T6KPhBsoEwAECh6FWtACLFkKA==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1797561893,
+			inception: 1796346893, key_tag: 53243, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("ix5rnjqI3p7bGCjn8qDZ/DETJ1clb0468mxq8B5MvAEZU9eITm8+Dp+h6K6K/i9SE63g0+JbS7dGwC+d6nmIoA==").unwrap(),
 		};
 		(txt_resp, txt_rrsig)
 	}
@@ -1152,9 +1164,9 @@ mod tests {
 		};
 		let txt_rrsig = RRSig {
 			name: name.clone(),
-			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1787000213,
-			inception: 1785785213, key_tag: 37278, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("5+BP2xI1BraLWhRS6RED4Ji8SlbK0rO0OpnrDohCpwQpd8HTPzhznOXZwfptN+GGruHJ1jHDmPsvWINf9n5tUg==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1797561893,
+			inception: 1796346893, key_tag: 53243, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("U5QL/73QKY8c/kmfuKxX7FD5F8kpNI2EWMAXvU6xixeOBCuH1b8YBByonZfhltWigFG547CMjQL08o8ZWhdK9A==").unwrap(),
 		};
 		let nsec = NSec {
 			name: "*.wildcard_test.nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
@@ -1163,9 +1175,9 @@ mod tests {
 		};
 		let nsec_rrsig = RRSig {
 			name: "*.wildcard_test.nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: NSec::TYPE, alg: 13, labels: 5, orig_ttl: 60, expiration: 1787232803,
-			inception: 1786017803, key_tag: 37278, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("eDqJ3Ly6uVa1phZPle8wChh5AYuy67TRIkeccJRUOv6uZlKcU+2CZ6UcesMjgXnjBbIlXuw0B0/hN78KT61LGQ==").unwrap(),
+			ty: NSec::TYPE, alg: 13, labels: 5, orig_ttl: 60, expiration: 1797561893,
+			inception: 1796346893, key_tag: 53243, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("VutMRXv7TEPffCE56+5EZ50CJ2ll6T+9f8JZxtqycO7RVvMHczxT3m1e3m0x/HKhzu15hiJ8mQd2cgy/uW1uiQ==").unwrap(),
 		};
 		(txt_resp, txt_rrsig, nsec, nsec_rrsig)
 	}
@@ -1178,9 +1190,9 @@ mod tests {
 		};
 		let txt_rrsig = RRSig {
 			name: name.clone(),
-			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1787000213,
-			inception: 1785785213, key_tag: 37278, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("5+BP2xI1BraLWhRS6RED4Ji8SlbK0rO0OpnrDohCpwQpd8HTPzhznOXZwfptN+GGruHJ1jHDmPsvWINf9n5tUg==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1797561893,
+			inception: 1796346893, key_tag: 53243, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("U5QL/73QKY8c/kmfuKxX7FD5F8kpNI2EWMAXvU6xixeOBCuH1b8YBByonZfhltWigFG547CMjQL08o8ZWhdK9A==").unwrap(),
 		};
 		let nsec = NSec {
 			name: "override.wildcard_test.nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
@@ -1189,9 +1201,9 @@ mod tests {
 		};
 		let nsec_rrsig = RRSig {
 			name: "override.wildcard_test.nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: NSec::TYPE, alg: 13, labels: 6, orig_ttl: 60, expiration: 1787232803,
-			inception: 1786017803, key_tag: 37278, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("FFmyd7Bmq8hmFmZOyNMfvJkCpdU9po4ogA41xUw+nZNLvtad/CN/7p9nJTcHTvmp0UEyg5t2K9yV9KhNRlaASg==").unwrap(),
+			ty: NSec::TYPE, alg: 13, labels: 6, orig_ttl: 60, expiration: 1797561893,
+			inception: 1796346893, key_tag: 53243, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("HviFfqfQ7Cl/HOSODFua1p54Qw7dFtaWy9obMtgq2v2amEwXYmecYPkTBtSqgtwr264haYHdWGurK+3K/cNeww==").unwrap(),
 		};
 		(txt_resp, txt_rrsig, nsec, nsec_rrsig)
 	}
@@ -1204,9 +1216,9 @@ mod tests {
 		};
 		let txt_rrsig = RRSig {
 			name: name.clone(),
-			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1787000213,
-			inception: 1785785213, key_tag: 37278, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("5+BP2xI1BraLWhRS6RED4Ji8SlbK0rO0OpnrDohCpwQpd8HTPzhznOXZwfptN+GGruHJ1jHDmPsvWINf9n5tUg==").unwrap(),
+			ty: Txt::TYPE, alg: 13, labels: 5, orig_ttl: 30, expiration: 1797561893,
+			inception: 1796346893, key_tag: 53243, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("U5QL/73QKY8c/kmfuKxX7FD5F8kpNI2EWMAXvU6xixeOBCuH1b8YBByonZfhltWigFG547CMjQL08o8ZWhdK9A==").unwrap(),
 		};
 		let nsec = NSec {
 			name: "nested.zent_test.wildcard_test.nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
@@ -1215,9 +1227,9 @@ mod tests {
 		};
 		let nsec_rrsig = RRSig {
 			name: "nested.zent_test.wildcard_test.nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			ty: NSec::TYPE, alg: 13, labels: 7, orig_ttl: 60, expiration: 1787232803,
-			inception: 1786017803, key_tag: 37278, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
-			signature: base64::decode("y11K2pyk6NVCbXtdI4fFt8J9ox1kFUnpjMn8kocY3HYuU1eNdpPvOkEmVRmXyULDvgsksRdJ4yYqmrkeMQx9Lw==").unwrap(),
+			ty: NSec::TYPE, alg: 13, labels: 7, orig_ttl: 60, expiration: 1797561893,
+			inception: 1796346893, key_tag: 53243, key_name: "nsec_tests.dnssec_proof_tests.bitcoin.ninja.".try_into().unwrap(),
+			signature: base64::decode("niZmdg6iQiIj8lLr4p/R4bzj+3uOJ6lU0mq9Zc7NDFC5xE/RSciCdLRchNFgqHI6LU59qR3JTxctX8qQoDzl1A==").unwrap(),
 		};
 		(txt_resp, txt_rrsig, nsec, nsec_rrsig)
 	}
@@ -1225,7 +1237,7 @@ mod tests {
 	#[test]
 	fn check_txt_record_a() {
 		let dnskeys = mattcorallo_dnskey().0;
-		let (txts, txt_rrsig) = mattcorallo_txt_record();
+		let (txts, txt_rrsig, _) = mattcorallo_txt_record();
 		verify_rrsig(&txt_rrsig, &dnskeys, txts.iter().collect()).unwrap();
 	}
 
@@ -1261,7 +1273,7 @@ mod tests {
 		for rr in root_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
 		for rr in com_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
 		for rr in mattcorallo_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
-		let (txts, txt_rrsig) = mattcorallo_txt_record();
+		let (txts, txt_rrsig, _) = mattcorallo_txt_record();
 		for txt in txts { write_rr(&RR::Txt(txt), 1, &mut rr_stream); }
 		write_rr(&RR::RRSig(txt_rrsig), 1, &mut rr_stream);
 
@@ -1278,9 +1290,52 @@ mod tests {
 			b"as long as it doesn't start with bitcoin:, other records should be ignored");
 		assert_eq!(txts[1].data.as_vec(),
 			b"bitcoin:bc1qztwy6xen3zdtt7z0vrgapmjtfz8acjkfp5fp7l?lno=lno1zr5qyugqgskrk70kqmuq7v3dnr2fnmhukps9n8hut48vkqpqnskt2svsqwjakp7k6pyhtkuxw7y2kqmsxlwruhzqv0zsnhh9q3t9xhx39suc6qsr07ekm5esdyum0w66mnx8vdquwvp7dp5jp7j3v5cp6aj0w329fnkqqv60q96sz5nkrc5r95qffx002q53tqdk8x9m2tmt85jtpmcycvfnrpx3lr45h2g7na3sec7xguctfzzcm8jjqtj5ya27te60j03vpt0vq9tm2n9yxl2hngfnmygesa25s4u4zlxewqpvp94xt7rur4rhxunwkthk9vly3lm5hh0pqv4aymcqejlgssnlpzwlggykkajp7yjs5jvr2agkyypcdlj280cy46jpynsezrcj2kwa2lyr8xvd6lfkph4xrxtk2xc3lpq");
-		assert_eq!(verified_rrs.valid_from, 1785988800); // The com. DS RRSig was created last
-		assert_eq!(verified_rrs.expires, 1786415920); // The mattcorallo.com. DNSKEY RRSig expires first
+		assert_eq!(verified_rrs.valid_from, 1796616000); // The com. DS RRSig was created last
+		assert_eq!(verified_rrs.expires, 1797088249); // The mattcorallo.com. DS RRSig expires first
 		assert_eq!(verified_rrs.max_cache_ttl, 3600); // The TXT record had the shortest TTL
+	}
+
+	#[test]
+	fn check_rrsig_from_unpublished_key_is_ignored() {
+		// Zones commonly publish signatures from a new key before publishing the key itself when
+		// rolling keys (and must do so when rolling algorithms). mattcorallo.com. is in the middle
+		// of such an algorithm rollover and signs its records with both its published algorithm 13
+		// ZSK and an algorithm 14 ZSK which is not (yet) in its DNSKEY set. The signature from the
+		// unpublished key cannot be verified, but must be ignored rather than failing the proof.
+		let dnskeys = mattcorallo_dnskey().0;
+		let (txts, txt_rrsig, unpublished_key_txt_rrsig) = mattcorallo_txt_record();
+		assert!(dnskeys.iter().all(|key| key.key_tag() != unpublished_key_txt_rrsig.key_tag));
+		verify_rrsig(&txt_rrsig, &dnskeys, txts.iter().collect()).unwrap();
+		assert_eq!(verify_rrsig(&unpublished_key_txt_rrsig, &dnskeys, txts.iter().collect()),
+			Err(VerifyErr::NoDnsKeyFound));
+
+		let build_proof = |txt_rrsigs: Vec<RRSig>| {
+			let mut rr_stream = Vec::new();
+			for rr in root_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
+			for rr in com_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
+			for rr in mattcorallo_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
+			for txt in txts.iter() { write_rr(txt, 1, &mut rr_stream); }
+			for rrsig in txt_rrsigs { write_rr(&RR::RRSig(rrsig), 1, &mut rr_stream); }
+			let mut rrs = parse_rr_stream(&rr_stream).unwrap();
+			rrs.shuffle(&mut rand::rngs::OsRng);
+			rrs
+		};
+
+		// With both signatures, as served by the zone, the TXT records verify using the published
+		// key.
+		let rrs = build_proof(vec![txt_rrsig, unpublished_key_txt_rrsig.clone()]);
+		let verified_rrs = verify_rr_stream(&rrs).unwrap();
+		let mut verified_txts = verified_rrs.verified_rrs.iter()
+			.map(|rr| if let RR::Txt(txt) = rr { txt.clone() } else { panic!() })
+			.collect::<Vec<_>>();
+		verified_txts.sort();
+		let mut expected_txts = txts.clone();
+		expected_txts.sort();
+		assert_eq!(verified_txts, expected_txts);
+
+		// But the signature from the unpublished key alone does not verify anything.
+		let rrs = build_proof(vec![unpublished_key_txt_rrsig]);
+		assert_eq!(verify_rr_stream(&rrs).unwrap_err(), ValidationError::Invalid);
 	}
 
 	#[test]
@@ -1418,7 +1473,7 @@ mod tests {
 		for rr in com_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
 		for rr in ninja_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
 		for rr in mattcorallo_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
-		let (txts, txt_rrsig) = mattcorallo_txt_record();
+		let (txts, txt_rrsig, _) = mattcorallo_txt_record();
 		for txt in txts { write_rr(&RR::Txt(txt), 1, &mut rr_stream); }
 		write_rr(&RR::RRSig(txt_rrsig), 1, &mut rr_stream);
 		for rr in bitcoin_ninja_dnskey().1 { write_rr(&rr, 1, &mut rr_stream); }
@@ -1770,7 +1825,7 @@ let rfc9102_test_vector = Vec::from_hex("045f343433045f74637003777777076578616d7
 		let (cname, cname_rrsig, nsec3, nsec3_rrsig) = bitcoin_ninja_x_domain_cname_wildcard_record();
 		for rr in [RR::CName(cname), RR::RRSig(cname_rrsig)] { write_rr(&rr, 1, &mut rr_stream); }
 		for rr in [RR::NSec3(nsec3), RR::RRSig(nsec3_rrsig)] { write_rr(&rr, 1, &mut rr_stream); }
-		let (txts, txt_rrsig) = mattcorallo_txt_record();
+		let (txts, txt_rrsig, _) = mattcorallo_txt_record();
 		for txt in txts { write_rr(&txt, 1, &mut rr_stream); }
 		write_rr(&txt_rrsig, 1, &mut rr_stream);
 
@@ -1788,7 +1843,7 @@ let rfc9102_test_vector = Vec::from_hex("045f343433045f74637003777777076578616d7
 		rrs.shuffle(&mut rand::rngs::OsRng);
 		let verified_rrs = verify_rr_stream(&rrs).unwrap();
 
-		let name = "wildcard.x_domain_cname_wild.dnssec_proof_tests.bitcoin.ninja.";
+		let name = "wildcardc.x_domain_cname_wild.dnssec_proof_tests.bitcoin.ninja.";
 		let filtered_rrs = verified_rrs.resolve_name(&name.try_into().unwrap());
 		assert!(filtered_rrs.iter().any(|rr| if let RR::Txt(txt) = rr {
 			txt.name.as_str() == "matt.user._bitcoin-payment.mattcorallo.com."
